@@ -1,0 +1,30 @@
+[
+  {
+    "place_id": "places/cedar-house",
+    "company": "Cedar House Realty",
+    "website": "https://www.cedarhouserealty.com",
+    "domain": "cedarhouserealty.com",
+    "address": "100 Congress Ave, Austin, TX 78701",
+    "city": "Austin",
+    "state": "TX",
+    "phone": "+1-512-555-0101",
+    "rating": 4.7,
+    "review_count": 38,
+    "recent_activity": true,
+    "source": "google_places"
+  },
+  {
+    "place_id": "places/pine-peak",
+    "company": "Pine & Peak Brokerage",
+    "website": "https://pinepeak.example",
+    "domain": "pinepeak.example",
+    "address": "200 Main St, Dallas, TX 75201",
+    "city": "Dallas",
+    "state": "TX",
+    "phone": "+1-214-555-0102",
+    "rating": 4.4,
+    "review_count": 21,
+    "recent_activity": false,
+    "source": "google_places"
+  }
+]

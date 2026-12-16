@@ -1,0 +1,22 @@
+{
+  "maya@cedarhouserealty.com": {
+    "status": "valid",
+    "sub_status": ""
+  },
+  "evan@pinepeak.example": {
+    "status": "valid",
+    "sub_status": ""
+  },
+  "invalid@example.com": {
+    "status": "invalid",
+    "sub_status": "mailbox_not_found"
+  },
+  "catchall@example.com": {
+    "status": "catch-all",
+    "sub_status": "accept_all"
+  },
+  "disposable@example.com": {
+    "status": "valid",
+    "sub_status": "disposable"
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solvexa outreach dashboard</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; color: #172033; }
+      nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+      dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem; }
+      dl div { border: 1px solid #ccd3df; border-radius: 8px; padding: .8rem; }
+      dt { color: #536078; }
+      dd { font-size: 1.5rem; font-weight: 700; margin: .2rem 0 0; }
+    </style>
+  </head>
+  <body>
+    <nav><a href="/review">Review queue</a><a href="/dashboard">Dashboard</a></nav>
+    <h1>Outreach dashboard</h1>
+    <dl>
+      <div><dt>Leads found</dt><dd>{{ stats.leads_found }}</dd></div>
+      <div><dt>Verified</dt><dd>{{ stats.verified }}</dd></div>
+      <div><dt>Approved</dt><dd>{{ stats.approved }}</dd></div>
+      <div><dt>Contacted leads</dt><dd>{{ stats.contacted }}</dd></div>
+      <div><dt>Emails sent</dt><dd>{{ stats.emails_sent }}</dd></div>
+      <div><dt>Replies</dt><dd>{{ stats.replied }}</dd></div>
+      <div><dt>Bounces</dt><dd>{{ stats.bounced }}</dd></div>
+      <div><dt>Opt-outs</dt><dd>{{ stats.opted_out }}</dd></div>
+      <div><dt>Reply rate</dt><dd>{{ "%.1f"|format(stats.reply_rate * 100) }}%</dd></div>
+      <div><dt>Bounce rate</dt><dd>{{ "%.1f"|format(stats.bounce_rate * 100) }}%</dd></div>
+      <div><dt>Opt-out rate</dt><dd>{{ "%.1f"|format(stats.opt_out_rate * 100) }}%</dd></div>
+    </dl>
+  </body>
+</html>

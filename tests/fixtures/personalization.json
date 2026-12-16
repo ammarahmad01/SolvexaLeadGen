@@ -1,0 +1,9 @@
+{
+  "cedarhouserealty.com": {
+    "subject": "Quick question for {company}",
+    "body": "Hi {first_name},\n\n{audit_sentence}\n\nSolvexa builds AI lead-response and follow-up tools for real estate teams.\n\nWould a short overview be useful?",
+    "followup_1": "Would it be useful if I sent a short overview?",
+    "followup_2": "Is improving the inquiry experience a priority for your team?",
+    "followup_3": "Should I close the loop, or would a brief conversation help?"
+  }
+}

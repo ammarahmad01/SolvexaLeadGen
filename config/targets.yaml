@@ -1,0 +1,21 @@
+niche: real estate
+country: US
+cities:
+  - Austin, TX
+  - Dallas, TX
+  - Phoenix, AZ
+  - Tampa, FL
+search_terms:
+  - real estate agency
+  - real estate brokerage
+  - property management
+titles:
+  - Broker
+  - Owner
+  - Founder
+  - Managing Broker
+  - Team Lead
+employee_range:
+  - 5
+  - 100
+daily_lead_limit: 100

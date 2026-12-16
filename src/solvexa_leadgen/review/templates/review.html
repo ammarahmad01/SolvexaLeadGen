@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solvexa lead review</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #172033; }
+      article { border: 1px solid #ccd3df; border-radius: 8px; margin: 1.5rem 0; padding: 1rem; }
+      textarea { box-sizing: border-box; min-height: 5rem; width: 100%; }
+      input[type="text"] { box-sizing: border-box; padding: .5rem; width: 100%; }
+      label { display: block; font-weight: 600; margin-top: .75rem; }
+      button { cursor: pointer; margin: .75rem .4rem .25rem 0; padding: .55rem .8rem; }
+      .finding { background: #f3f5f8; border-radius: 4px; padding: .4rem .6rem; }
+      .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    </style>
+  </head>
+  <body>
+    <p><a href="/dashboard">View outreach dashboard</a></p>
+    <h1>Pending lead drafts</h1>
+    {% if bulk_approved %}
+    <p role="status">Bulk approved {{ bulk_approved }} draft(s).</p>
+    {% endif %}
+    <form method="post" action="/review/bulk-approve">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">Bulk approve valid drafts with score 3 or higher</button>
+    </form>
+    {% if not cards %}
+    <p>No drafts are pending review.</p>
+    {% endif %}
+    {% for card in cards %}
+    {% set lead = card.lead %}
+    <article>
+      <h2>{{ lead.company }} (score {{ lead.score }})</h2>
+      <p>{{ lead.first_name }} {{ lead.last_name }} · {{ lead.title }} · {{ lead.email }}</p>
+      <p>{{ lead.city }}, {{ lead.state }} · {{ lead.website }}</p>
+      <h3>Observed audit findings</h3>
+      {% if card.findings %}
+      <ul>
+        {% for finding in card.findings %}
+        <li class="finding">
+          {{ finding.check_name|replace('_', ' ') }}
+          {% if finding.value %}: {{ finding.value }}{% endif %}
+          {% if finding.details %} ({{ finding.details }}){% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No audit findings were recorded.</p>
+      {% endif %}
+
+      <form method="post" action="/review/{{ lead.id }}/edit">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="subject-{{ lead.id }}">Subject</label>
+        <input id="subject-{{ lead.id }}" name="subject" type="text" value="{{ lead.email_subject }}">
+        <label for="body-{{ lead.id }}">Initial email</label>
+        <textarea id="body-{{ lead.id }}" name="body">{{ lead.email_body }}</textarea>
+        <label for="followup-1-{{ lead.id }}">Follow-up 1</label>
+        <textarea id="followup-1-{{ lead.id }}" name="followup_1">{{ lead.followup_1 }}</textarea>
+        <label for="followup-2-{{ lead.id }}">Follow-up 2</label>
+        <textarea id="followup-2-{{ lead.id }}" name="followup_2">{{ lead.followup_2 }}</textarea>
+        <label for="followup-3-{{ lead.id }}">Follow-up 3</label>
+        <textarea id="followup-3-{{ lead.id }}" name="followup_3">{{ lead.followup_3 }}</textarea>
+        <button type="submit">Save edit</button>
+      </form>
+      <div class="actions">
+        <form method="post" action="/review/{{ lead.id }}/approve">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit">Approve</button>
+        </form>
+        <form method="post" action="/review/{{ lead.id }}/reject">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit">Reject</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </body>
+</html>

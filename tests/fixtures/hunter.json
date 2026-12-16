@@ -1,0 +1,22 @@
+{
+  "cedarhouserealty.com": [
+    {
+      "first_name": "Maya",
+      "last_name": "Bennett",
+      "title": "Owner",
+      "email": "maya@cedarhouserealty.com",
+      "linkedin_url": "",
+      "source": "hunter"
+    }
+  ],
+  "pinepeak.example": [
+    {
+      "first_name": "Evan",
+      "last_name": "Brooks",
+      "title": "Managing Broker",
+      "email": "evan@pinepeak.example",
+      "linkedin_url": "",
+      "source": "hunter"
+    }
+  ]
+}
